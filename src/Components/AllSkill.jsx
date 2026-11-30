@@ -23,8 +23,32 @@ import { BsShieldLockFill } from "react-icons/bs";
 import { MdApi } from "react-icons/md";
 
 import "./AllSkill.css";
+import { Title } from "@mui/icons-material";
 
 function AllSkill() {
+  const services = [
+    {
+      icons:<WebIcon className="text-white" fontSize="large"  />,
+      title: "What I Offer",
+      description:
+        "Full-stack web development expertise in Java, Spring Boot,Thymeleaf, and React, building secure and scalable applications with clean architecture and efficient API integration.",
+    },
+    {
+      icons:<CreateIcon className="text-white" fontSize="large" />  ,
+      title: "UI/UX Design",
+      description:
+        "Creating modern, responsive, and user-friendly interfaces focused on seamless user experience and clean visual design.",
+    },
+    {
+      icons:<CameraIcon className="text-white" fontSize="large" />,
+      title: "Photography",
+      description:
+        "Professional portrait photography delivering expressive,high-quality images with strong attention to lighting and composition.",
+    },
+    
+    
+  ];
+
   const skills = [
     { Icon: SiOpenjdk, bg: "bg-orange-600" },
     { Icon: SiSpringboot, bg: "bg-green-600" },
@@ -45,115 +69,46 @@ function AllSkill() {
 
   return (
     <div className="flex flex-col gap-1 w-full md:w-3/4 min-w-0 items-center justify-center py-12">
-
       {/* Services Heading */}
 
-      <p className="text-gray-400 uppercase text-sm">
-        What I Offer
-      </p>
+      <p className="text-gray-400 uppercase text-sm">What I Offer</p>
 
-      <p className="text-3xl font-bold mb-8">
-        My Services
-      </p>
+      <p className="text-3xl font-bold mb-8">My Services</p>
 
       {/* Services Cards */}
 
       <div className="flex flex-col md:flex-row justify-center gap-6 px-6 w-full max-w-6xl">
 
-        {/* Web Development */}
+        {
+          services.map((service)=>(
+            <div key={service.key} className="p-6 rounded-xl border min-h-[220px] border-gray-700 w-full md:w-1/3 hover:shadow-lg hover:shadow-gray-200/20 transition duration-300 hover:scale-105">
+              {service.icons}
+              <p className="text-lg font-bold mb-2 mt-3 text-teal-400"> {service.title}</p>
+              <p className="text-gray-200 text-sm leading-relaxed">{service.description}</p>
 
-        <div className="p-6 rounded-xl border min-h-[220px] border-gray-700 w-full md:w-1/3 hover:shadow-lg hover:shadow-gray-200/20 transition duration-300 hover:scale-105">
-
-          <WebIcon
-            className="text-white"
-            fontSize="large"
-          />
-
-          <p className="text-lg font-bold mb-2 mt-3 text-teal-400">
-            Web Development
-          </p>
-
-          <p className="text-gray-200 text-sm leading-relaxed">
-            Full-stack web development expertise in Java,
-            Spring Boot, Thymeleaf, and React, building
-            secure and scalable applications with clean
-            architecture and efficient API integration.
-          </p>
-
-        </div>
-
-        {/* UI/UX Design */}
-
-        <div className="p-6 rounded-xl min-h-[220px] border border-gray-700 w-full md:w-1/3 hover:shadow-lg hover:shadow-gray-200/20 hover:scale-105 transition duration-300">
-
-          <CreateIcon
-            className="text-white"
-            fontSize="large"
-          />
-
-          <p className="text-lg font-bold mb-2 mt-3 text-teal-400">
-            UI/UX Design
-          </p>
-
-          <p className="text-gray-200 text-sm leading-relaxed">
-            Creating modern, responsive, and user-friendly
-            interfaces focused on seamless user experience
-            and clean visual design.
-          </p>
-
-        </div>
-
-        {/* Photography */}
-
-        <div className="p-6 rounded-xl border min-h-[220px] border-gray-700 w-full md:w-1/3 hover:shadow-lg hover:shadow-gray-200/20 hover:scale-105 transition duration-300">
-
-          <CameraIcon
-            className="text-white"
-            fontSize="large"
-          />
-
-          <p className="text-lg font-bold mb-2 mt-3 text-teal-400">
-            Photography
-          </p>
-
-          <p className="text-gray-200 text-sm leading-relaxed">
-            Professional portrait photography delivering
-            expressive, high-quality images with strong
-            attention to lighting and composition.
-          </p>
-
-        </div>
-
+            </div>
+          ))
+        }
+        
       </div>
 
       {/* Skills Heading */}
 
-      <p className="text-3xl font-bold mb-8 mt-9">
-        My Skills
-      </p>
+      <p className="text-3xl font-bold mb-8 mt-9">My Skills</p>
 
       {/* Auto Scrolling Skills */}
 
       <div className="w-full flex justify-center">
-
         <div className="skills-wrapper w-full max-w-6xl overflow-hidden">
-
           <div className="skills-scroll">
-
             {[0, 1].map((group) => (
-
               <ul
                 key={group}
                 aria-hidden={group === 1}
                 className="flex shrink-0 gap-8 pr-8 py-4 items-center"
               >
-
                 {skills.map(({ Icon, bg }, index) => (
-
-                  <li
-                    key={index}
-                    className={`skill-box shrink-0 ${bg}`}
-                  >
+                  <li key={index} className={`skill-box shrink-0 ${bg}`}>
                     <Icon
                       className={`text-2xl ${
                         bg === "bg-yellow-400" ||
@@ -164,19 +119,12 @@ function AllSkill() {
                       }`}
                     />
                   </li>
-
                 ))}
-
               </ul>
-
             ))}
-
           </div>
-
         </div>
-
       </div>
-
     </div>
   );
 }
