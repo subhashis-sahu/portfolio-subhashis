@@ -55,7 +55,7 @@ function Nav() {
             </button>
 
             <Link to="/journey" className="text-white border-hover">
-              Journey
+              Glimpse
             </Link>
 
           </nav>

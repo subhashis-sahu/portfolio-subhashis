@@ -1,0 +1,90 @@
+/* Skill Icon Box */
+
+.skill-box {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.skill-box:hover {
+  transform: scale(1.12);
+}
+
+/* Scrolling Container */
+
+.skills-wrapper {
+  position: relative;
+  overflow: hidden;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+/* Infinite Scrolling Track */
+
+.skills-scroll {
+  display: flex;
+  width: max-content;
+  animation: autoScroll 25s linear infinite;
+  will-change: transform;
+}
+
+/* Scrolling Animation */
+
+@keyframes autoScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause Animation on Hover */
+
+.skills-wrapper:hover .skills-scroll {
+  animation-play-state: paused;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .skill-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+  }
+
+  .skills-scroll {
+    animation-duration: 20s;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-scroll {
+    animation: none;
+  }
+
+  .skills-wrapper {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .skills-scroll > ul[aria-hidden="true"] {
+    display: none;
+  }
+}

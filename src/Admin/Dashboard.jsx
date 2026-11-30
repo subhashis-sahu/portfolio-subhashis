@@ -10,76 +10,68 @@ export default function AdminDashboard() {
 
   const logout = () => {
     localStorage.removeItem("adminToken");
-    navigate("/admin/login");
+    navigate("/admin/login", { replace: true });
   };
 
-  return (
-    <div className="min-h-screen bg-gray-100 flex">
+  const tabs = [
+    { id: "manage", label: "Manage Works" },
+    { id: "add", label: "Add Work" },
+    { id: "contact", label: "Contacts" },
+  ];
 
-      {/* Sidebar */}
-      <div className="w-64 bg-white shadow-lg p-6 hidden md:block">
-        <h1 className="text-xl font-bold text-gray-800 mb-8">
+  return (
+    <div className="min-h-screen bg-gray-100 flex flex-col md:flex-row">
+
+      {/* Responsive Sidebar */}
+      <aside className="w-full md:w-64 bg-white shadow-lg p-4 md:p-6 shrink-0">
+
+        <h1 className="text-xl font-bold text-gray-800 mb-4 md:mb-8">
           Admin Panel
         </h1>
 
-        <nav className="space-y-3">
-          {/* Manage Works */}
-          <button
-            onClick={() => setActiveTab("manage")}
-            className={`w-full text-left px-4 py-2 rounded-lg transition
-              ${
-                activeTab === "manage"
-                  ? "bg-black text-white"
-                  : "text-gray-700 hover:bg-gray-200"
-              }`}
-          >
-            Manage Works
-          </button>
+        <nav className="flex flex-wrap gap-2 md:flex-col">
 
-          {/* Add Work */}
-          <button
-            onClick={() => setActiveTab("add")}
-            className={`w-full text-left px-4 py-2 rounded-lg transition
-              ${
-                activeTab === "add"
-                  ? "bg-black text-white"
-                  : "text-gray-700 hover:bg-gray-200"
-              }`}
-          >
-            Add Work
-          </button>
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-4 py-2 rounded-lg text-sm md:text-base
+                text-left transition md:w-full
+                ${
+                  activeTab === tab.id
+                    ? "bg-black text-white"
+                    : "text-gray-700 hover:bg-gray-200"
+                }`}
+            >
+              {tab.label}
+            </button>
+          ))}
 
-          {/* Contacts */}
-          <button
-            onClick={() => setActiveTab("contact")}
-            className={`w-full text-left px-4 py-2 rounded-lg transition
-              ${
-                activeTab === "contact"
-                  ? "bg-black text-white"
-                  : "text-gray-700 hover:bg-gray-200"
-              }`}
-          >
-            Contacts
-          </button>
-
-          {/* Logout */}
           <button
             onClick={logout}
-            className="w-full text-left px-4 py-2 rounded-lg text-red-500 hover:bg-red-50 transition mt-6"
+            className="px-4 py-2 rounded-lg text-red-500
+              hover:bg-red-50 transition md:mt-6 text-left"
           >
             Logout
           </button>
+
         </nav>
-      </div>
+      </aside>
 
       {/* Main Content */}
-      <div className="flex-1 p-6 md:p-10">
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+      <main className="flex-1 min-w-0 p-3 sm:p-6 md:p-10">
+
+        <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-6 md:p-8">
+
           {activeTab === "manage" && <ManageWork />}
+
           {activeTab === "add" && <AddWork />}
+
           {activeTab === "contact" && <Contact />}
+
         </div>
-      </div>
+
+      </main>
     </div>
   );
 }

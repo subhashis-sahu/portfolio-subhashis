@@ -1,11 +1,37 @@
-import { Navigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 
-export default function ProtectedRoute({ children }) {
-  const token = localStorage.getItem("adminToken");
+function ProtectedRoute({ children }) {
+  const [isAuthenticated, setIsAuthenticated] = useState(null);
+  const navigate = useNavigate();
 
-  if (!token) {
+  useEffect(() => {
+    const verifyAdmin = async () => {
+      const token = localStorage.getItem("adminToken");
+
+      console.log("Token:", token);
+
+      if (!token) {
+        setIsAuthenticated(false);
+        return;
+      }
+
+      setIsAuthenticated(true);
+      navigate("/admin/dashboard");
+    };
+
+    verifyAdmin();
+  }, []);
+
+  if (isAuthenticated === null) {
+    return <h2>Verifying Admin...</h2>;
+  }
+
+  if (!isAuthenticated) {
     return <Navigate to="/admin/login" replace />;
   }
 
   return children;
 }
+
+export default ProtectedRoute;

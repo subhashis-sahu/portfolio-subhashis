@@ -9,18 +9,29 @@ function AddWork() {
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [success, setSuccess] = useState(false);
 
   const handleChange = (e) => {
-    setWork({
-      ...work,
+    setWork((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
+
     setMessage("");
+    setSuccess(false);
+
+    const token = localStorage.getItem("adminToken");
+
+    if (!token) {
+      setMessage("Session expired. Please log in again.");
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const res = await fetch(
@@ -29,66 +40,101 @@ function AddWork() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+            Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify(work),
+          body: JSON.stringify({
+            tittle: work.tittle.trim(),
+            describtion: work.describtion.trim(),
+            techStack: work.techStack.trim(),
+          }),
         }
       );
 
-      if (!res.ok) throw new Error();
+      const response = await res.text();
 
-      setMessage("Work added successfully ✅");
-      setWork({ tittle: "", describtion: "", techStack: "" });
-    } catch {
-      setMessage("Failed to add work ❌");
+      if (!res.ok) {
+        console.error("HTTP Status:", res.status);
+        console.error("Backend Response:", response);
+
+        throw new Error(
+          `Request failed (${res.status}): ${
+            response || res.statusText || "No response body"
+          }`
+        );
+      }
+
+      setSuccess(true);
+      setMessage("Work added successfully!");
+
+      setWork({
+        tittle: "",
+        describtion: "",
+        techStack: "",
+      });
+
+    } catch (error) {
+      console.error("Add Work Error:", error.message);
+      setMessage(error.message || "Failed to add work.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="bg-gray-100 min-h-screen p-6">
-      <div className="max-w-xl mx-auto bg-white rounded-2xl shadow-xl p-8">
-        <h2 className="text-2xl font-semibold text-gray-800 mb-6">
+    <div className="w-full">
+
+      <div className="w-full max-w-xl mx-auto bg-white">
+
+        <h2 className="text-xl md:text-2xl font-semibold text-gray-800 mb-6">
           Add New Work
         </h2>
 
         {message && (
-          <div className="mb-4 text-center text-sm font-medium text-gray-600">
+          <div
+            role="status"
+            className={`mb-4 p-3 rounded-lg text-sm break-words ${
+              success
+                ? "bg-green-50 text-green-700"
+                : "bg-red-50 text-red-700"
+            }`}
+          >
             {message}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Tittle */}
+        <form onSubmit={handleSubmit} className="space-y-5">
+
+          {/* Title */}
           <div>
             <label className="block text-sm font-medium text-gray-600 mb-2">
-              Tittle
+              Title
             </label>
+
             <input
               type="text"
               name="tittle"
               value={work.tittle}
               onChange={handleChange}
               required
-              placeholder="Enter project tittle"
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black transition"
+              placeholder="Enter project title"
+              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black"
             />
           </div>
 
-          {/* Describtion */}
+          {/* Description */}
           <div>
             <label className="block text-sm font-medium text-gray-600 mb-2">
-              Describtion
+              Description
             </label>
+
             <textarea
               name="describtion"
               value={work.describtion}
               onChange={handleChange}
               required
-              rows={4}
-              placeholder="Enter project describtion"
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black transition"
+              rows={5}
+              placeholder="Enter project description"
+              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black resize-y"
             />
           </div>
 
@@ -97,6 +143,7 @@ function AddWork() {
             <label className="block text-sm font-medium text-gray-600 mb-2">
               Tech Stack
             </label>
+
             <input
               type="text"
               name="techStack"
@@ -104,23 +151,23 @@ function AddWork() {
               onChange={handleChange}
               required
               placeholder="React, Spring Boot, PostgreSQL"
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black transition"
+              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black"
             />
           </div>
 
-          {/* Submit */}
+          {/* Submit Button */}
           <button
             type="submit"
             disabled={loading}
-            className={`w-full py-3 rounded-xl text-white font-medium transition duration-200
-              ${
-                loading
-                  ? "bg-gray-400 cursor-not-allowed"
-                  : "bg-black hover:bg-gray-800"
-              }`}
+            className={`w-full py-3 rounded-xl text-white font-medium transition ${
+              loading
+                ? "bg-gray-400 cursor-not-allowed"
+                : "bg-black hover:bg-gray-800"
+            }`}
           >
             {loading ? "Adding..." : "Add Work"}
           </button>
+
         </form>
       </div>
     </div>

@@ -1,27 +1,17 @@
+
 import React from "react";
 
 function Journey() {
   const journeyData = [
     {
-      image: "/images/child1.jpg",
-      text: "This was my early childhood. A time filled with innocence, curiosity, and imagination."
+      image: "/images/pic1.png",
+      text: "This picture captures a proud milestone for our company — the signing and submission of the Memorandum of Understanding (MoU) at XIM University, Sundarpada, Bhubaneswar, on 12 November 2026. It marks an important step towards building a strong institutional partnership and creating new opportunities for collaboration, innovation, and growth."
     },
     {
-      image: "/images/child2.jpg",
-      text: "During my school days, I began exploring computers and developed interest in technology."
-    },
-    {
-      image: "/images/child3.jpg",
-      text: "In high school, I discovered programming and slowly started loving coding."
-    },
-    {
-      image: "/images/child4.jpg",
-      text: "College shaped my technical skills and strengthened my passion for development."
-    },
-    {
-      image: "/images/child5.jpg",
-      text: "Today, I continue learning and building projects with the same curiosity I had as a child."
+      image: "/images/child1.jpeg",
+      text: "This group photograph captures a memorable moment with all the participating startups, alongside Dr. Asutosh Acharya and Parul Barik. It represents a wonderful opportunity to connect, collaborate, share ideas, and build meaningful relationships within the startup ecosystem."
     }
+    
   ];
 
   return (
@@ -35,12 +25,11 @@ function Journey() {
               index % 2 !== 0 ? "md:flex-row-reverse" : ""
             }`}
           >
-
             {/* IMAGE */}
             <div className="w-full md:w-1/2 flex justify-center">
               <img
                 src={item.image}
-                alt="Journey"
+                alt={`Journey stage ${index + 1}`}
                 className="
                   w-full
                   max-w-md
@@ -60,7 +49,6 @@ function Journey() {
                 {item.text}
               </p>
             </div>
-
           </div>
         ))}
 
